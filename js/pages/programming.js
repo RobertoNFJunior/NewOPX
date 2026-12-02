@@ -15,11 +15,8 @@ export function init({ data, escapeHtml: esc, number }) {
     <td>${number(item.qty - item.produced)}</td>
     <td>${Math.round(item.produced / item.qty * 100 || 0)}%</td>
     <td>${esc(item.note || '—')}</td>
-    <td>
-    <button class="icon-btn" data-action="open-checklist" data-id="${esc(item.id)}">☑</button>
-    </td>
     </tr>`).join('');
-  if (!data.orders.length) body.innerHTML = '<tr>
-    <td colspan="8" class="empty-cell">Nenhuma ordem programada.</td>
-    </tr>';
+  if (!data.orders.length) body.innerHTML = `<tr>
+    <td colspan="7" class="empty-cell">Nenhuma ordem programada.</td>
+    </tr>`;
 }

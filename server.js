@@ -9,10 +9,10 @@ const types = {
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
 };
-const port = Number(process.env.PORT || 4173);
+const port = Number(process.env.PORT || 3000);
 
 http.createServer((request, response) => {
-  const pathname = decodeURIComponent(new URL(request.url, `http://${request.headers.host}`).pathname);
+  const pathname = decodeURIComponent(new URL(request.url, `http://${request.headers.host || 'localhost'}`).pathname);
   const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
   const file = path.resolve(root, relative);
 
@@ -29,6 +29,6 @@ http.createServer((request, response) => {
     response.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
     response.end(content);
   });
-}).listen(port, () => {
-  console.log(`OPX disponível em http://localhost:${port}`);
+}).listen(port, '0.0.0.0', () => {
+  console.log(`OPX disponível em http://0.0.0.0:${port}`);
 });

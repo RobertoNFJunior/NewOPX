@@ -15,13 +15,11 @@ export function init({ data, escapeHtml: esc, number }) {
     <span class="tag ${item.status === 'Aguardando' ? 'amber' : ''}">${esc(item.status)}</span>
     </td>
     <td class="row-actions">
-    <button class="icon-btn" title="Checklist" data-action="open-checklist" data-id="${esc(item.id)}">☑</button>
-    <button class="icon-btn" title="Editar checklist" data-action="edit-checklist" data-id="${esc(item.id)}">✎</button>
     <button class="icon-btn" title="Encerrar" data-action="close-order" data-id="${esc(item.id)}">✓</button>
     <button class="icon-btn" title="Excluir" data-action="delete-order" data-id="${esc(item.id)}">×</button>
     </td>
     </tr>`).join('');
-  if (!data.orders.length) body.innerHTML = '<tr>
+  if (!data.orders.length) body.innerHTML = `<tr>
     <td colspan="7" class="empty-cell">Nenhuma ordem em aberto.</td>
-    </tr>';
+    </tr>`;
 }

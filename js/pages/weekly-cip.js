@@ -14,7 +14,7 @@ export function init({ data, escapeHtml: esc }) {
     <button class="icon-btn" data-action="delete-cip" data-id="${index}">×</button>
     </td>
     </tr>`).join('');
-  if (!data.cips.length) body.innerHTML = '<tr>
+  if (!data.cips.length) body.innerHTML = `<tr>
     <td colspan="5" class="empty-cell">Nenhum equipamento cadastrado.</td>
-    </tr>';
+    </tr>`;
 }

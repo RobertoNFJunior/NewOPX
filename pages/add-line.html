@@ -1,0 +1,46 @@
+<div data-page="add-line">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">OPERAÇÕES · EQUIPAMENTOS</div>
+      <h1>Adicionar Linha</h1>
+      <p>Cadastre e gerencie as linhas de produção.</p>
+    </div>
+  </div>
+  <form id="line-form" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Nova linha</h2>
+        <p>Informe o nome da linha e os parâmetros operacionais.</p>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Nome / Código da linha *</label><input name="name" placeholder="Ex: Linha 04" required></div>
+      <div class="field"><label>Tipo / Embalagem</label><input name="type" placeholder="Ex: PET, Lata, Vidro"></div>
+      <div class="field full"><label>Status</label><select name="status"><option>Ativa</option><option>Inativa</option><option>Manutenção</option></select></div>
+      <div class="field full"><label>Observações</label><textarea name="note"></textarea></div>
+    </div>
+    <div class="form-footer"><button class="btn primary">＋ Cadastrar linha</button></div>
+  </form>
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Linhas cadastradas</h2>
+        <p id="line-count"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Linha</th>
+            <th>Tipo</th>
+            <th>Status</th>
+            <th>Observações</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="line-table"></tbody>
+      </table>
+    </div>
+  </section>
+</div>

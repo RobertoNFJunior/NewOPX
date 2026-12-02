@@ -1,0 +1,46 @@
+<div data-page="add-tank">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">OPERAÇÕES · EQUIPAMENTOS</div>
+      <h1>Adicionar Tanque</h1>
+      <p>Cadastre e gerencie os tanques disponíveis para produção.</p>
+    </div>
+  </div>
+  <form id="tank-form" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Novo tanque</h2>
+        <p>Informe identificação, capacidade e status operacional.</p>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Identificação / Nome *</label><input name="name" placeholder="Ex: TQ-01" required></div>
+      <div class="field"><label>Capacidade (L)</label><input name="capacity" type="number" min="0" placeholder="Ex: 10000"></div>
+      <div class="field full"><label>Status</label><select name="status"><option>Disponível</option><option>Em uso</option><option>Em CIP</option><option>Manutenção</option></select></div>
+      <div class="field full"><label>Observações</label><textarea name="note"></textarea></div>
+    </div>
+    <div class="form-footer"><button class="btn primary">＋ Cadastrar tanque</button></div>
+  </form>
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Tanques cadastrados</h2>
+        <p id="tank-count"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanque</th>
+            <th>Capacidade</th>
+            <th>Status</th>
+            <th>Observações</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tank-table"></tbody>
+      </table>
+    </div>
+  </section>
+</div>

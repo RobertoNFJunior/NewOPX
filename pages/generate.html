@@ -17,8 +17,8 @@
     <div class="form-grid">
       <div class="field"><label>Código do xarope *</label><select name="code" id="flavor-select" required></select></div>
       <div class="field"><label>Quantidade a produzir (un.) *</label><input name="qty" type="number" min="1" required></div>
-      <div class="field"><label>Linha de produção *</label><select name="line"><option>Linha 01</option><option>Linha 02</option><option>Linha 03</option></select></div>
-      <div class="field"><label>Tanque</label><input name="tank"></div>
+      <div class="field"><label>Linha de produção *</label><select name="line" id="line-select"><option>Linha 01</option><option>Linha 02</option><option>Linha 03</option></select></div>
+      <div class="field"><label>Tanque</label><input name="tank" list="tank-options"><datalist id="tank-options"></datalist></div>
       <div class="field"><label>Data de início *</label><input name="date" type="date" required></div>
       <div class="field"><label>Hora de início *</label><input name="start" type="time" required></div>
       <div class="field full"><label>Observações</label><textarea name="note"></textarea></div>

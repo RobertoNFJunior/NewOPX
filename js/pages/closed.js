@@ -15,7 +15,7 @@ export function init({ data, escapeHtml: esc, number }) {
     <button class="btn small" data-action="restore-order" data-id="${esc(item.id)}">Restaurar</button>
     </td>
     </tr>`).join('');
-  if (!data.closed.length) body.innerHTML = '<tr>
+  if (!data.closed.length) body.innerHTML = `<tr>
     <td colspan="9" class="empty-cell">Nenhuma ordem encerrada.</td>
-    </tr>';
+    </tr>`;
 }

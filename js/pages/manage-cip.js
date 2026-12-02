@@ -10,9 +10,9 @@ export function init({ data, save, toast, escapeHtml: esc }) {
     <button class="btn small danger" data-action="delete-cip" data-id="${index}">Deletar</button>
     </td>
     </tr>`).join('');
-    if (!data.cips.length) body.innerHTML = '<tr>
+    if (!data.cips.length) body.innerHTML = `<tr>
     <td colspan="3" class="empty-cell">Nenhum equipamento cadastrado.</td>
-    </tr>';
+    </tr>`;
   };
   document.querySelector('#cip-form').addEventListener('submit', event => {
     event.preventDefault();

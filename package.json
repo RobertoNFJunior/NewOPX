@@ -1,0 +1,15 @@
+{
+  "name": "opx-operacoes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OPX — Operações Industriais",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js js/app.js js/pages/add-line.js js/pages/add-tank.js js/pages/closed.js js/pages/generate.js js/pages/manage-cip.js js/pages/programming.js js/pages/queue.js js/pages/register-flavor.js js/pages/view-flavors.js js/pages/weekly-cip.js",
+    "lint": "node --check server.js js/app.js js/pages/add-line.js js/pages/add-tank.js js/pages/closed.js js/pages/generate.js js/pages/manage-cip.js js/pages/programming.js js/pages/queue.js js/pages/register-flavor.js js/pages/view-flavors.js js/pages/weekly-cip.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -14,9 +14,9 @@ export function init({ data, save, toast, escapeHtml: esc }) {
     <button class="btn small danger" data-action="delete-flavor" data-id="${esc(item.code)}">Excluir</button>
     </td>
     </tr>`).join('');
-    if (!data.flavors.length) body.innerHTML = '<tr>
+    if (!data.flavors.length) body.innerHTML = `<tr>
     <td colspan="7" class="empty-cell">Nenhum produto cadastrado.</td>
-    </tr>';
+    </tr>`;
   };
   document.querySelector('#flavor-form').addEventListener('submit', event => {
     event.preventDefault();

@@ -1,10 +1,12 @@
 const storeKey = 'opx-data-v2';
-const emptyData = { orders: [], closed: [], flavors: [], cips: [], checklists: {} };
+const emptyData = { orders: [], closed: [], flavors: [], cips: [], tanks: [], lines: [], checklists: {} };
 let data;
 
 try {
   data = { ...emptyData, ...JSON.parse(localStorage.getItem(storeKey) || '{}') };
   data.checklists ||= {};
+  data.tanks ||= [];
+  data.lines ||= [];
 } catch {
   data = structuredClone(emptyData);
 }
@@ -13,13 +15,13 @@ const pages = {
   '/': ['programming', 'Programação'],
   '/generate': ['generate', 'Gerar programação'],
   '/queue': ['queue', 'Ordens em aberto'],
-  '/checklist': ['checklist', 'Checklist de produção'],
-  '/change-checklist': ['change-checklist', 'Alterar checklist'],
   '/closed': ['closed', 'Ordens encerradas'],
   '/register-flavor': ['register-flavor', 'Registrar produto'],
   '/view-flavors': ['view-flavors', 'Visualizar receita'],
   '/weekly-cip': ['weekly-cip', 'Primeiro CIP da semana'],
   '/manage-cip': ['manage-cip', 'Gerenciar CIP'],
+  '/add-tank': ['add-tank', 'Adicionar Tanque'],
+  '/add-line': ['add-line', 'Adicionar Linha'],
 };
 
 const menu = [
@@ -30,8 +32,8 @@ const menu = [
   ['/weekly-cip', '◷', 'Primeiro CIP da semana'],
   ['/register-flavor', '◇', 'Registrar produto'],
   ['/view-flavors', '⌕', 'Visualizar receita'],
-  ['/checklist', '☑', 'Checklist de produção'],
-  ['/change-checklist', '☷', 'Alterar checklist'],
+  ['/add-tank', '⬡', 'Adicionar Tanque'],
+  ['/add-line', '≡', 'Adicionar Linha'],
   ['/manage-cip', '⚙', 'Gerenciar CIP'],
 ];
 
@@ -57,9 +59,7 @@ export function toast(message) {
 }
 
 function currentRoute() {
-  const [path, orderId] = decodeURIComponent(location.hash.slice(1) || '/').split('/').filter(Boolean);
-  if (path === 'checklist') return ['/checklist', orderId];
-  if (path === 'change-checklist') return ['/change-checklist', orderId];
+  const [path] = decodeURIComponent(location.hash.slice(1) || '/').split('/').filter(Boolean);
   return [`/${path || ''}`, null];
 }
 
@@ -97,8 +97,6 @@ document.addEventListener('click', event => {
     data.orders = data.orders.filter(item => item.id !== id);
     save(); render(); toast('Ordem removida da fila.');
   }
-  if (action === 'edit-checklist') location.hash = `/change-checklist/${encodeURIComponent(id)}`;
-  if (action === 'open-checklist') location.hash = `/checklist/${encodeURIComponent(id)}`;
   if (action === 'close-order' && order) {
     data.closed.unshift({
       id: order.id, product: order.product, qty: order.qty, op: '—',
@@ -153,6 +151,12 @@ document.addEventListener('click', event => {
   }
   if (action === 'delete-cip') {
     data.cips.splice(Number(id), 1); save(); render(); toast('Equipamento removido.');
+  }
+  if (action === 'delete-tank') {
+    data.tanks.splice(Number(id), 1); save(); render(); toast('Tanque removido.');
+  }
+  if (action === 'delete-line') {
+    data.lines.splice(Number(id), 1); save(); render(); toast('Linha removida.');
   }
 });
 
