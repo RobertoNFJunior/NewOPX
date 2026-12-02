@@ -1,0 +1,36 @@
+<div data-page="closed">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">OPERAÇÕES · PRODUÇÃO</div>
+      <h1>Ordens Encerradas</h1>
+      <p>Histórico de produção concluída.</p>
+    </div>
+    <div class="toolbar"><button class="btn" data-action="export">⇩ Exportar CSV</button><button class="btn danger" data-action="clear-closed">Limpar tabela</button></div>
+  </div>
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Histórico</h2>
+        <p id="closed-count"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Sabor</th>
+            <th>Programado</th>
+            <th>OP xaroparia</th>
+            <th>Volume final</th>
+            <th>Produzido</th>
+            <th>Linha</th>
+            <th>Fim da produção</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="closed-table"></tbody>
+      </table>
+    </div>
+  </section>
+</div>

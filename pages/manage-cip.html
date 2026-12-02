@@ -1,0 +1,42 @@
+<div data-page="manage-cip">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">OPERAÇÕES · HIGIENIZAÇÃO</div>
+      <h1>Gerenciar CIP</h1>
+      <p>Cadastre e mantenha os equipamentos acompanhados.</p>
+    </div>
+    <a class="btn" href="#/weekly-cip">← Voltar para CIP</a>
+  </div>
+  <form id="cip-form" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Cadastrar equipamento</h2>
+        <p>Adicione um tanque ou linha ao controle semanal.</p>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field full"><label>Nome do equipamento *</label><input name="name" required></div>
+    </div>
+    <div class="form-footer"><button class="btn primary">＋ Cadastrar equipamento</button></div>
+  </form>
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Equipamentos</h2>
+        <p id="manage-cip-count"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Equipamento</th>
+            <th>Status do CIP</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="manage-cip-table"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
